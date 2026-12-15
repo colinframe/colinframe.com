@@ -1,4 +1,4 @@
-{%- if page.content and page.current == 'post' or page.current == 'about' -%}
+{%- if page.content and page.current == 'post' -%}
     {%- assign excerpt = page.content | strip_html | truncatewords: 50, "" -%}
 {%- endif -%}
 {%- assign cover_image = page.cover | default: site.cover -%}
