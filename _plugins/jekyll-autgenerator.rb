@@ -5,7 +5,7 @@ module Jekyll
     safe true
 
     def generate(site)
-      site.data['authors'].each do |author, data|
+      (site.data['authors'] || {}).each do |author, data|
         posts = [author, posts_by_author(site, author)]
         build_subpages(site, 'author', posts)
       end

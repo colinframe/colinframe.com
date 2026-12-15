@@ -1,4 +1,4 @@
-{%- if page.content and page.current == 'post' or page.current == 'about' -%}
+{%- if page.content and page.current == 'post' -%}
     {%- assign excerpt = page.content | strip_html | truncatewords: 50, "" -%}
 {%- endif -%}
 {%- assign cover_image = page.cover | default: site.cover -%}
@@ -65,4 +65,7 @@
     </script>
 
     <meta name="generator" content="Jekyll 3.6.2" />
-    <link rel="alternate" type="application/rss+xml" title="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" href="{{ '/feed.xml' | relative_url }}" />
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}" />
+    {%- if page.tag %}
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }} - {% include tag-name.html tag=page.tag %}" href="{{ page.url | relative_url }}feed.xml" />
+    {%- endif %}

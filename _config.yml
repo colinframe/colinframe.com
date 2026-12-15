@@ -11,6 +11,7 @@ url: "https://www.colinframe.com"
 
 # Website info
 title: My Name is Colin. So what else do you need to know?
+author: Colin Frame
 description: Writing about attention, technology, and trying to be a bit more deliberate about both.
 cover: assets/images/blog-cover.jpg
 logo: assets/images/logo.png
@@ -29,7 +30,6 @@ facebook: False # replace by your username
 
 # Disqus
 disqus: False
-disqus_shortname: jekyller # replace with your disqus username
 
 # Google Analytics
 google_analytics:  # replace with your GA tracking identifier
@@ -48,6 +48,7 @@ plugins: [jekyll-paginate, jekyll-feed, jekyll-sitemap]
 
 feed:
   path: feed.xml
+  posts_limit: 50 # jekyll-feed defaults to 10, which hides most of the archive
 
 # Additional settings available on the front-matter
 # Site logo in the index.html (as in demo.ghost.io)
@@ -57,37 +58,17 @@ feed:
 # Disqus comments as a per-post basis
 # ...
 
-# Settings for builing master branch with travis-ci
-# with jekyll-travis
-
-# Settings for deploy rake task
-# Username and repo of Github repo, e.g.
-# https://github.com/USERNAME/REPO.git
-# username defaults to ENV['GIT_NAME'] used by Travis
-# repo defaults to USERNAME.github.io
-# Branch defaults to "source" for USERNAME.github.io
-# or "master" otherwise
 safe: False
 lsi: False
-username: colinframe
-repo: colinframe.com
-branch: master
-# destination: ../jasper2-pages/
 
 exclude:
   - assets/css
-  - node_modules
-  - vendor
-  - .travis.yml
+  - bin
   - Gemfile
   - Gemfile.lock
-  - GHOST.txt
-  - gulpfile.js
-  - LICENSE
+  - node_modules
   - package.json
-  - Rakefile
-  - README.md
-  - script.py
-  - changelog.md
-  - "*.Rmd"
+  - package-lock.json
+  - postcss.config.js
+  - vendor
   - .git*
