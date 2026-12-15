@@ -1,10 +1,29 @@
+# Tag vocabulary.
+#
+# The FIRST tag in a post's front matter is its primary tag. That is the one
+# shown on post cards (home, tag pages, prev/next) and the one the "Read Next"
+# card is keyed on, so it should be the single word that best describes the
+# post. Any further tags are secondary: they appear on the post page, on
+# /tags/, and in tag feeds.
+#
+# A primary tag must appear in at least two posts (in any position), otherwise
+# that post gets no "Read Next" card.
+#
+# `display:` is optional and only needed where capitalising the tag would be
+# wrong (AI, not Ai).
+
 attention:
   name: attention
   description: Trying to be present, and less distracted by things that don't bring value.
   cover: False
 technology:
   name: technology
-  description: Devices, defaults and AI — what they ask of us, and what we hand over.
+  description: Devices, defaults, and what they quietly ask of us.
+  cover: False
+ai:
+  name: ai
+  display: AI
+  description: What these systems reflect back at us, and what that asks of the people building them.
   cover: False
 glasgow:
   name: glasgow

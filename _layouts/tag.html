@@ -18,12 +18,12 @@ logo: 'assets/images/ghost.png'
     <div class="inner">
         {% include site-nav.html %}
         <div class="site-header-content">
-            <h1 class="site-title">{{ page.tag | capitalizeall }}</h1>
+            <h1 class="site-title">{% include tag-name.html tag=page.tag %}</h1>
             <h2 class="site-description">
                 {% if tag_description %}
                     {{ tag_description }}
                 {% elsif page.tag %}
-    			    A collection of {{ paginator.total_posts }} posts
+    			    A collection of {{ paginator.total_posts }} post{% if paginator.total_posts != 1 %}s{% endif %}
                 {% endif %}
             </h2>
         </div>

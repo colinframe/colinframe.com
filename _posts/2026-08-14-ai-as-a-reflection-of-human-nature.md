@@ -9,7 +9,7 @@ title: AI as a reflection of human nature
 post-status: draft
 date: '2026-08-14T11:38:47.978Z'
 client_id: 'https://ia.net/writer'
-tags: [technology]
+tags: [ai, technology]
 ---
 There have been a number of high profile news stories recently about how pre-release models from [OpenAI](https://openai.com/index/hugging-face-model-evaluation-security-incident/) and [Anthropic](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals) have hacked into 3rd parties. In these cases the models and agents were being tested for their effectiveness across certain cybersecurity benchmarks, one of which is called ExploitGym.
 

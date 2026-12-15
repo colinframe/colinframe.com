@@ -18,7 +18,7 @@
     <meta property="article:author" content="https://www.facebook.com/{{ site.facebook }}" />{% endif %}
     <meta property="article:published_time" content="{% if page.date %}{{ page.date | date_to_xmlschema }}{% elsif post.date %}{{ post.date | date_to_xmlschema }}{% endif %}" />
     <meta property="article:modified_time" content="{% if page.date %}{{ page.date | date_to_xmlschema }}{% elsif post.date %}{{ post.date | date_to_xmlschema }}{% endif %}" />{% endif %}{% if page.tags.size > 0 %}
-    <meta property="article:tag" content="{{ page.tags | first | capitalizeall }}" />{% endif %}
+    <meta property="article:tag" content="{% assign primary_tag = page.tags | first %}{% include tag-name.html tag=primary_tag %}" />{% endif %}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{% if title %}{{ title }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" />
     <meta name="twitter:description" content="{% if excerpt %}{{ excerpt }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}" />
@@ -27,7 +27,7 @@
     <meta name="twitter:label1" content="Written by" />
     <meta name="twitter:data1" content="{{ site.title }}" />{% if page.tags.size > 0 %}
     <meta name="twitter:label2" content="Filed under" />
-    <meta name="twitter:data2" content="{{ page.tags | first | capitalizeall }}" />{% endif %}{% if site.twitter %}
+    <meta name="twitter:data2" content="{% assign primary_tag = page.tags | first %}{% include tag-name.html tag=primary_tag %}" />{% endif %}{% if site.twitter %}
     <meta name="twitter:site" content="@{{ site.twitter }}" />
     <meta name="twitter:creator" content="@{{ site.twitter }}" />{% endif %}{% if excerpt %}
     <meta property="og:image:width" content="1400" />
