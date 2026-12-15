@@ -5,7 +5,7 @@ cover: images/posts/2020/07/przemyslaw-marczynski-04TYM24Wi2c-unsplash.jpg
 navigation: True
 title: Is Voice UI the way to make mobile devices ‘magical’ again?
 date: 2020-08-04T21:15:22+01:00
-tags:
+tags: [technology, attention]
 class: post-template
 subclass: 'post'
 ---

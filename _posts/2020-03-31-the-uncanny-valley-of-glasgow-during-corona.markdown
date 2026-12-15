@@ -5,7 +5,7 @@ cover: images/posts/2020/03/IMG_4573.jpeg
 navigation: True
 title:  "The 'uncanny valley' of Glasgow during Corona"
 date:   2020-03-31 16:10:30 +0000
-tags: update
+tags: [lockdown, glasgow]
 class: post-template
 subclass: 'post'
 ---

@@ -9,6 +9,7 @@ title: On sharing vs. promoting
 post-status: draft
 date: '2026-11-09T19:28:47.267Z'
 client_id: 'https://ia.net/writer'
+tags: [writing, attention]
 ---
 I started watching this video [about the development of the LoveFrom, Serif typeface](https://youtu.be/5b6g8eT0uuc?t=295) the other night as it sounded interesting and I’ve been digging in to what LoveFrom, has produced. The talk was introduced by Jony Ive and his opening line stopped me in my tracks:
 

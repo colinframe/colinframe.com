@@ -9,6 +9,7 @@ title: Max your days
 post-status: draft
 date: '2025-12-11T15:48:59.438Z'
 client_id: 'https://ia.net/writer'
+tags: [attention]
 ---
 
 <p>Almost 10 years ago The North Face put out an ad campaign called Max Your Days which was all about trying to squeeze the absolute maximum out of the summer solstice. It was really well put together for the time.</p>

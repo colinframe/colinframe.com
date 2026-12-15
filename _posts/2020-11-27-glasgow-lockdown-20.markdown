@@ -5,7 +5,7 @@ cover: images/posts/2020/11/photo-2.jpeg
 navigation: True
 title: Glasgow lockdown 2.0
 date: 2020-11-27T21:56:11Z
-tags: update
+tags: [glasgow, lockdown]
 class: post-template
 subclass: 'post'
 ---

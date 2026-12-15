@@ -9,6 +9,7 @@ title: 'An experiment in intentionality, two years in'
 post-status: draft
 date: '2026-07-05T19:50:16.327Z'
 client_id: 'https://ia.net/writer'
+tags: [attention, work]
 ---
 If you’ve read anything else on here you’ll know this is a bit of a recurring theme for me. Trying to take back my attention, pondering about screens ruling us. I keep circling the same problem: trying to be present and less distracted by things which don’t bring me value.
 

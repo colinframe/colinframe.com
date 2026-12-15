@@ -5,7 +5,7 @@ cover: images/posts/2020/07/romain-vignes-ywqa9IZB-dU-unsplash.jpg
 navigation: True
 title:  Taking back my attention - redux
 date:   2020-07-18 21:02:30 +0000
-tags: update
+tags: [attention, technology]
 class: post-template
 subclass: 'post'
 ---

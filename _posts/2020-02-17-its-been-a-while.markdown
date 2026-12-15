@@ -5,7 +5,7 @@ cover: assets/images/luca-bravo-9l_326FISzk-unsplash.jpg
 navigation: True
 title:  "It's been a while…"
 date:   2020-02-17 07:10:30 +0000
-tags: update
+tags: [writing]
 class: post-template
 subclass: 'post'
 ---

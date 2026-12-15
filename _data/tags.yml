@@ -1,16 +1,40 @@
-update:
-  name: update
-  description: False
+attention:
+  name: attention
+  description: Trying to be present, and less distracted by things that don't bring value.
   cover: False
-fiction:
-  name: fiction
-  description: False
+technology:
+  name: technology
+  description: Devices, defaults and AI — what they ask of us, and what we hand over.
   cover: False
-fables:
-  name: fables
-  description: A series of short stories that make you think.
-  cover: assets/images/fables.jpg
-getting-started:
-  name: getting-started
-  description: False
+glasgow:
+  name: glasgow
+  description: Notes and photographs from the city I live in.
+  cover: False
+lockdown:
+  name: lockdown
+  description: Glasgow through COVID, written as it happened.
+  cover: False
+cycling:
+  name: cycling
+  description: Bikes, building them, and the odd test against the clock.
+  cover: False
+writing:
+  name: writing
+  description: Owning what I publish, and the tools I write it with.
+  cover: False
+family:
+  name: family
+  description: Raising two girls, and the technology they're growing up inside.
+  cover: False
+work:
+  name: work
+  description: Software, craft, and where the job ends and the rest begins.
+  cover: False
+books:
+  name: books
+  description: What I read each year.
+  cover: False
+rails:
+  name: rails
+  description: Ruby on Rails, mostly testing.
   cover: False
