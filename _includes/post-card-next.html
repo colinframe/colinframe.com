@@ -7,15 +7,18 @@
             </a>
         {% endif %}
         <div class="post-card-content">
-            {% if page.next.tags.size > 0 %}
-                <div class="post-card-tag-list">
-                    {% for tag in page.next.tags %}
-                        <a class="post-card-tags" href="{{ site.baseurl }}tag/{{ tag | downcase | replace: ' ', '-' }}/">{{ tag | capitalize }}</a>
-                    {% endfor %}
-                </div>
-            {% endif %}
             <a class="post-card-content-link" href="{{ site.baseurl }}{{ page.next.url | remove_first: '/' }}">
                 <header class="post-card-header">
+                    {% if page.next.tags.size > 0 %}
+                        {% for tag in page.next.tags %}
+                            {% if forloop.index == page.next.tags.size %}
+                                <span class="post-card-tags">{{ tag | capitalize }}</span>
+                            {% else %}
+                               <span class="post-card-tags">{{ tag | capitalize }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+
                     <h2 class="post-card-title">{{ page.next.title }}</h2>
                 </header>
                 <section class="post-card-excerpt">

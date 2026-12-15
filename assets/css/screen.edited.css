@@ -145,35 +145,6 @@ td.code {
     background: none;
 }
 
-/* Tag links on post cards.
-   The tag list sits outside .post-card-content-link (nesting an <a> inside an
-   <a> is invalid), so it needs that element's padding, and the link below it
-   loses its top padding to keep the original spacing. */
-.post-card-tag-list {
-    padding: 25px 25px 0;
-}
-
-.post-card-tag-list + .post-card-content-link {
-    padding-top: 0;
-}
-
-a.post-card-tags {
-    display: inline-block;
-    margin-right: 12px;
-    color: #738a94;
-    text-decoration: none;
-}
-
-a.post-card-tags:hover {
-    color: #15171a;
-}
-
-@media (min-width: 795px) {
-    .post-card:nth-child(6n+1):not(.no-image) .post-card-tag-list {
-        padding: 30px 40px 0;
-    }
-}
-
 /* Tag index page */
 .tag-index {
     list-style: none;
