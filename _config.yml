@@ -11,6 +11,7 @@ url: "https://www.colinframe.com"
 
 # Website info
 title: My Name is Colin. So what else do you need to know?
+author: Colin Frame
 description: Writing about attention, technology, and trying to be a bit more deliberate about both.
 cover: assets/images/blog-cover.jpg
 logo: assets/images/logo.png
@@ -48,6 +49,7 @@ plugins: [jekyll-paginate, jekyll-feed, jekyll-sitemap]
 
 feed:
   path: feed.xml
+  posts_limit: 50 # jekyll-feed defaults to 10, which hides most of the archive
 
 # Additional settings available on the front-matter
 # Site logo in the index.html (as in demo.ghost.io)
