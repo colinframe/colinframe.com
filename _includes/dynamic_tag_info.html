@@ -1,6 +1,8 @@
 <!-- dynamically loading backgrounds for tags,  descriptions and page titles -->
 {% for tag in site.data.tags %}
-    {% if page.url contains tag[1].name %}
+    {% assign tag_slug = tag[1].name | downcase | replace: ' ', '-' %}
+    {% assign tag_path = '/tag/' | append: tag_slug | append: '/' %}
+    {% if page.url contains tag_path %}
         {% assign cover = tag[1].cover %}
         {% assign tag_description = tag[1].description %}
     {% endif %}

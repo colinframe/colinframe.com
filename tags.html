@@ -25,7 +25,7 @@ permalink: /tags/
                 {% assign tag_name = tag[0] %}
                 <li>
                     <div>
-                        <a href="{{ site.baseurl }}tag/{{ tag_name | downcase | replace: ' ', '-' }}/">{{ tag_name | capitalizeall }}</a>
+                        <a href="{{ site.baseurl }}tag/{{ tag_name | downcase | replace: ' ', '-' }}/">{% include tag-name.html tag=tag_name %}</a>
                         {% assign tag_info = site.data.tags[tag_name] %}
                         {% if tag_info and tag_info.description %}
                             <span class="tag-index-description">{{ tag_info.description }}</span>

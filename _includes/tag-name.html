@@ -1,0 +1,6 @@
+{%- comment -%}
+Renders a tag's display label. Falls back to the tag itself when _data/tags.yml
+has no `display:` for it, so acronyms like AI are not rendered as "Ai".
+{%- endcomment -%}
+{%- assign tag_info = site.data.tags[include.tag] -%}
+{%- if tag_info.display -%}{{ tag_info.display }}{%- else -%}{{ include.tag | capitalizeall }}{%- endif -%}

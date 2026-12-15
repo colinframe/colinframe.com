@@ -10,13 +10,8 @@
             <a class="post-card-content-link" href="{{ site.baseurl }}{{ page.next.url | remove_first: '/' }}">
                 <header class="post-card-header">
                     {% if page.next.tags.size > 0 %}
-                        {% for tag in page.next.tags %}
-                            {% if forloop.index == page.next.tags.size %}
-                                <span class="post-card-tags">{{ tag | capitalize }}</span>
-                            {% else %}
-                               <span class="post-card-tags">{{ tag | capitalize }}</span>
-                            {% endif %}
-                        {% endfor %}
+                        {% assign primary_tag = page.next.tags | first %}
+                        <span class="post-card-tags">{% include tag-name.html tag=primary_tag %}</span>
                     {% endif %}
 
                     <h2 class="post-card-title">{{ page.next.title }}</h2>

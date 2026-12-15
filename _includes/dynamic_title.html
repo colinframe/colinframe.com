@@ -1,7 +1,8 @@
 <!-- dynamically fixing the title for tag/author pages -->
 {% if page.url %}
   {% if page.url contains "tag/" %}
-      {% assign title = page.url | remove: 'tag' | remove: '/' | replace: '-', ' ' | capitalizeall %}
+      {% assign tag_slug = page.url | remove: 'tag' | remove: '/' %}
+      {% capture title %}{% include tag-name.html tag=tag_slug %}{% endcapture %}
   {% elsif page.url contains "author/" %}
       {% assign username = page.url | remove: 'author' | remove: '/' | replace: '-', ' ' | remove: ' ' %}
       {% for author in site.data.authors %}
