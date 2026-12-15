@@ -79,6 +79,9 @@ branch: master
 exclude:
   - assets/css
   - node_modules
+  - bin
+  - build.sh
+  - package-lock.json
   - vendor
   - .travis.yml
   - Gemfile
