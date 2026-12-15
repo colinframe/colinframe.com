@@ -11,6 +11,7 @@ source "https://rubygems.org"
 gem 'jekyll', '~> 4.0'
 gem 'jekyll-paginate'
 gem 'jekyll-feed'
+gem 'jekyll-sitemap'
 gem 'kramdown-parser-gfm'
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
