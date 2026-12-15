@@ -1,0 +1,40 @@
+---
+layout: default
+current: tags
+class: 'page-template'
+navigation: True
+title: Tags
+permalink: /tags/
+---
+
+<header class="site-header outer {% if site.cover %}" style="background-image: url({{ site.cover | relative_url }}) {% else %}no-cover{% endif %}">
+    <div class="inner">
+        {% include site-nav.html %}
+        <div class="site-header-content">
+            <h1 class="site-title">Tags</h1>
+            <h2 class="site-description">Everything on the blog, by topic.</h2>
+        </div>
+    </div>
+</header>
+
+<main id="site-main" class="site-main outer" role="main">
+    <div class="inner">
+        <ul class="tag-index">
+            {% assign sorted_tags = site.tags | sort %}
+            {% for tag in sorted_tags %}
+                {% assign tag_name = tag[0] %}
+                <li>
+                    <div>
+                        <a href="{{ site.baseurl }}tag/{{ tag_name | downcase | replace: ' ', '-' }}/">{{ tag_name | capitalizeall }}</a>
+                        {% assign tag_info = site.data.tags[tag_name] %}
+                        {% if tag_info and tag_info.description %}
+                            <span class="tag-index-description">{{ tag_info.description }}</span>
+                        {% endif %}
+                    </div>
+                    {% assign tag_count = tag[1] | size %}
+                    <span class="tag-index-count">{{ tag_count }} post{% if tag_count != 1 %}s{% endif %}</span>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</main>

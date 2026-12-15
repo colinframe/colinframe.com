@@ -5,7 +5,7 @@ cover: images/posts/2023/11/souvik-banerjee-OMhubJCrtu0-unsplash.jpg
 navigation: True
 title: Googled from the start
 date: 2023-11-03T11:50:58
-tags: 
+tags: [technology, family]
 class: post-template
 subclass: 'post'
 ---

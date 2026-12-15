@@ -5,7 +5,7 @@ cover: images/posts/2021/03/IMG_4516.jpg
 navigation: True
 title: One year on
 date: 2021-03-22T16:06:17Z
-tags: 
+tags: [lockdown, glasgow]
 class: post-template
 subclass: 'post'
 ---

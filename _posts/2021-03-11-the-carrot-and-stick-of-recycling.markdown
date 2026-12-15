@@ -5,7 +5,7 @@ cover: images/posts/2021/03/recycling.jpg
 navigation: True
 title: The carrot and stick of recycling
 date: 2021-03-11T21:54:50Z
-tags: update
+tags: [glasgow]
 class: post-template
 subclass: 'post'
 ---

@@ -5,7 +5,7 @@ cover: images/posts/2021/02/IMG_4644.jpg
 navigation: True
 title: Looking for the good in lockdown
 date: 2021-02-05T11:38:42Z
-tags:
+tags: [lockdown, family, cycling]
 class: post-template
 subclass: 'post'
 ---
