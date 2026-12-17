@@ -2,6 +2,10 @@
     {%- assign excerpt = page.content | strip_html | truncatewords: 50, "" -%}
 {%- endif -%}
 {%- assign cover_image = page.cover | default: site.cover -%}
+{%- if excerpt -%}{%- assign page_description = excerpt -%}
+{%- elsif page.description -%}{%- assign page_description = page.description -%}
+{%- else -%}{%- assign page_description = site.description -%}{%- endif -%}
+{%- if page.title -%}{%- assign page_heading = page.title -%}{%- else -%}{%- assign page_heading = site.title -%}{%- endif -%}
 <meta name="description" content="{% if page.description %}{{ page.description | strip_html | normalize_whitespace | truncate: 160 | escape_once }}{% elsif excerpt %}{{ excerpt | normalize_whitespace | truncate: 160 | escape_once }}{% else %}{{ site.description | escape_once }}{% endif %}" />
     <link rel="shortcut icon" href="{{ site.favicon | absolute_url }}" type="image/png" />
     <link rel="canonical" href="{{ page.url | absolute_url }}" />
@@ -10,8 +14,8 @@
     <!--title below is coming from _includes/dynamic_title-->
     <meta property="og:site_name" content="{{ site.title }}" />
     <meta property="og:type" content="{% if excerpt %}article{% else %}website{% endif %}" />
-    <meta property="og:title" content="{% if title %}{{ title }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" />
-    <meta property="og:description" content="{% if excerpt %}{{ excerpt }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}" />
+    <meta property="og:title" content="{{ page_heading | escape_once }}" />
+    <meta property="og:description" content="{{ page_description | normalize_whitespace | escape_once }}" />
     <meta property="og:url" content="{{ page.url | absolute_url }}" />
     <meta property="og:image" content="{{ cover_image | absolute_url }}" />
     {% if site.facebook %}<meta property="article:publisher" content="https://www.facebook.com/{{ site.facebook }}" />{% endif %}{% if excerpt %}{% if site.facebook %}
@@ -20,21 +24,16 @@
     <meta property="article:modified_time" content="{% if page.date %}{{ page.date | date_to_xmlschema }}{% elsif post.date %}{{ post.date | date_to_xmlschema }}{% endif %}" />{% endif %}{% if page.tags.size > 0 %}
     <meta property="article:tag" content="{% assign primary_tag = page.tags | first %}{% include tag-name.html tag=primary_tag %}" />{% endif %}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{% if title %}{{ title }}{% elsif page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}" />
-    <meta name="twitter:description" content="{% if excerpt %}{{ excerpt }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}" />
+    <meta name="twitter:title" content="{{ page_heading | escape_once }}" />
+    <meta name="twitter:description" content="{{ page_description | normalize_whitespace | escape_once }}" />
     <meta name="twitter:url" content="{{ page.url | absolute_url }}" />
     <meta name="twitter:image" content="{{ cover_image | absolute_url }}" />
     <meta name="twitter:label1" content="Written by" />
-    <meta name="twitter:data1" content="{{ site.title }}" />{% if page.tags.size > 0 %}
+    <meta name="twitter:data1" content="{{ site.author | default: site.title | escape_once }}" />{% if page.tags.size > 0 %}
     <meta name="twitter:label2" content="Filed under" />
     <meta name="twitter:data2" content="{% assign primary_tag = page.tags | first %}{% include tag-name.html tag=primary_tag %}" />{% endif %}{% if site.twitter %}
     <meta name="twitter:site" content="@{{ site.twitter }}" />
-    <meta name="twitter:creator" content="@{{ site.twitter }}" />{% endif %}{% if excerpt %}
-    <meta property="og:image:width" content="1400" />
-    <meta property="og:image:height" content="933" />{% else %}
-    <meta property="og:image:width" content="2000" />
-    <meta property="og:image:height" content="666" />{% endif %}
-    
+    <meta name="twitter:creator" content="@{{ site.twitter }}" />{% endif %}    
     <link rel="micropub" href="https://micropub.colin-c77.workers.dev/micropub">
     <link rel="authorization_endpoint" href="https://indieauth.com/auth">
     <link rel="token_endpoint" href="https://tokens.indieauth.com/token">
@@ -43,28 +42,38 @@
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
-    "@type": "Website",
+    "@type": "{% if excerpt %}Article{% else %}WebSite{% endif %}",
     "publisher": {
         "@type": "Organization",
-        "name": "{{ site.title }}",
-        "logo": "{{ site.logo | absolute_url }}"
+        "name": {{ site.title | jsonify }},
+        "logo": {
+            "@type": "ImageObject",
+            "url": "{{ site.logo | absolute_url }}"
+        }
+    },{% if excerpt %}
+    "author": {
+        "@type": "Person",
+        "name": {{ site.author | default: site.title | jsonify }},
+        "url": "{{ '/' | absolute_url }}"
     },
+    "headline": {{ page_heading | jsonify }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "dateModified": "{{ page.date | date_to_xmlschema }}",{% if page.tags.size > 0 %}
+    "keywords": {{ page.tags | join: ', ' | jsonify }},{% endif %}{% endif %}
     "url": "{{ page.url | absolute_url }}",
     "image": {
         "@type": "ImageObject",
-        "url": "{{ cover_image | absolute_url }}",
-        "width": 2000,
-        "height": 666
+        "url": "{{ cover_image | absolute_url }}"
     },
     "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "{{ page.url | absolute_url }}"
     },
-    "description": "{% if excerpt %}{{ excerpt }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}"
+    "description": {{ page_description | normalize_whitespace | jsonify }}
 }
     </script>
 
-    <meta name="generator" content="Jekyll 3.6.2" />
+    <meta name="generator" content="Jekyll {{ jekyll.version }}" />
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}" />
     {%- if page.tag %}
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }} - {% include tag-name.html tag=page.tag %}" href="{{ page.url | relative_url }}feed.xml" />
