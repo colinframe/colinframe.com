@@ -11,6 +11,9 @@ url: "https://www.colinframe.com"
 
 # Website info
 title: My Name is Colin. So what else do you need to know?
+# Short name for share cards and structured data, where the full title reads
+# as a sentence rather than the name of a site.
+name: Colin Frame
 author: Colin Frame
 description: Writing about attention, technology, and trying to be a bit more deliberate about both.
 cover: assets/images/blog-cover.jpg

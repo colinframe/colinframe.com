@@ -185,3 +185,16 @@ td.code {
     font-size: 1.4rem;
     font-weight: 400;
 }
+
+/* Responsive video embeds.
+/* ----------------------------------------------------------
+   Replaces fitVids, which needed jQuery to wrap each iframe at
+   runtime. Below Safari 15 / iOS 15 aspect-ratio is ignored and
+   the embed falls back to its own height attribute. */
+
+.post-full-content iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
