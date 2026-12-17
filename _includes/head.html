@@ -1,18 +1,28 @@
 {%- if page.content and page.current == 'post' -%}
     {%- assign excerpt = page.content | strip_html | truncatewords: 50, "" -%}
 {%- endif -%}
-{%- assign cover_image = page.cover | default: site.cover -%}
+{%- comment -%}
+Tag pages come from _plugins/jekyll-tagsgenerator.rb, which titles every one of
+them "Tag Page" and gives none of them a description. Their real name and
+description live in _data/tags.yml, so look those up rather than falling back
+to the site's own.
+{%- endcomment -%}
+{%- if page.tag -%}{%- assign tag_info = site.data.tags[page.tag] -%}{%- endif -%}
+{%- assign cover_image = page.cover | default: tag_info.cover | default: site.cover -%}
 {%- if excerpt -%}{%- assign page_description = excerpt -%}
 {%- elsif page.description -%}{%- assign page_description = page.description -%}
+{%- elsif tag_info.description -%}{%- assign page_description = tag_info.description -%}
 {%- else -%}{%- assign page_description = site.description -%}{%- endif -%}
-{%- if page.title -%}{%- assign page_heading = page.title -%}{%- else -%}{%- assign page_heading = site.title -%}{%- endif -%}
-<meta name="description" content="{% if page.description %}{{ page.description | strip_html | normalize_whitespace | truncate: 160 | escape_once }}{% elsif excerpt %}{{ excerpt | normalize_whitespace | truncate: 160 | escape_once }}{% else %}{{ site.description | escape_once }}{% endif %}" />
+{%- if page.tag -%}{%- capture page_heading -%}{% include tag-name.html tag=page.tag %}{%- endcapture -%}
+{%- elsif page.title -%}{%- assign page_heading = page.title -%}
+{%- else -%}{%- assign page_heading = site.title -%}{%- endif -%}
+<meta name="description" content="{{ page_description | strip_html | normalize_whitespace | truncate: 160 | escape_once }}" />
     <link rel="shortcut icon" href="{{ site.favicon | absolute_url }}" type="image/png" />
     <link rel="canonical" href="{{ page.url | absolute_url }}" />
     <meta name="referrer" content="no-referrer-when-downgrade" />
 
     <!--title below is coming from _includes/dynamic_title-->
-    <meta property="og:site_name" content="{{ site.title }}" />
+    <meta property="og:site_name" content="{{ site.name | default: site.title | escape_once }}" />
     <meta property="og:type" content="{% if excerpt %}article{% else %}website{% endif %}" />
     <meta property="og:title" content="{{ page_heading | escape_once }}" />
     <meta property="og:description" content="{{ page_description | normalize_whitespace | escape_once }}" />
@@ -45,7 +55,7 @@
     "@type": "{% if excerpt %}Article{% else %}WebSite{% endif %}",
     "publisher": {
         "@type": "Organization",
-        "name": {{ site.title | jsonify }},
+        "name": {{ site.name | default: site.title | jsonify }},
         "logo": {
             "@type": "ImageObject",
             "url": "{{ site.logo | absolute_url }}"
