@@ -1,22 +1,20 @@
 <script>
-
+// Reading progress bar and the floating header that appears once you scroll
+// past the title.
+//
 // NOTE: Scroll performance is poor in Safari
 // - this appears to be due to the events firing much more slowly in Safari.
 //   Dropping the scroll event and using only a raf loop results in smoother
 //   scrolling but continuous processing even when not scrolling
-$(document).ready(function () {
-    // Start fitVids
-    var $postContent = $(".post-full-content");
-    $postContent.fitVids();
-    // End fitVids
-
+(function () {
     var progressBar = document.querySelector('progress');
     var header = document.querySelector('.floating-header');
     var title = document.querySelector('.post-full-title');
+    if (!progressBar || !header || !title) { return; }
 
     var lastScrollY = window.scrollY;
     var lastWindowHeight = window.innerHeight;
-    var lastDocumentHeight = $(document).height();
+    var lastDocumentHeight = document.documentElement.scrollHeight;
     var ticking = false;
 
     function onScroll() {
@@ -26,7 +24,7 @@ $(document).ready(function () {
 
     function onResize() {
         lastWindowHeight = window.innerHeight;
-        lastDocumentHeight = $(document).height();
+        lastDocumentHeight = document.documentElement.scrollHeight;
         requestTick();
     }
 
@@ -59,5 +57,5 @@ $(document).ready(function () {
     window.addEventListener('resize', onResize, false);
 
     update();
-});
+})();
 </script>

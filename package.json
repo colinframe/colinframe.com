@@ -4,8 +4,8 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "css": "postcss \"assets/css/*.css\" --dir assets/built --no-map",
-    "css:watch": "npm run css -- --watch"
+    "css": "postcss assets/css/screen.css assets/css/screen.edited.css assets/css/syntax.css --dir assets/built --no-map",
+    "css:watch": "postcss assets/css/screen.css assets/css/screen.edited.css assets/css/syntax.css --dir assets/built --no-map --watch"
   },
   "browserslist": [
     "defaults",
