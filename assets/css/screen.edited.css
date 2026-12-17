@@ -198,3 +198,27 @@ td.code {
     height: auto;
     aspect-ratio: 16 / 9;
 }
+
+/* Post card sizing.
+/* ----------------------------------------------------------
+   .post-card is flex: 1 1 300px and .post-card-image is a fixed 200px
+   tall, so a card left alone on a row stretched to the full 1040px and
+   cropped its cover to 5.20:1, while a full row of three cropped the
+   same image to 1.60:1. Capping the width keeps every card the same
+   shape whatever happens to be in its row, and centring the feed means
+   a short row sits in the middle rather than orphaned on the left. */
+
+.post-feed {
+    justify-content: center;
+}
+
+.post-card {
+    max-width: 420px;
+}
+
+/* The home page's every-sixth card is a full-width row by design. */
+@media (min-width: 795px) {
+    .home-template .post-feed .post-card:nth-child(6n+1):not(.no-image) {
+        max-width: none;
+    }
+}
