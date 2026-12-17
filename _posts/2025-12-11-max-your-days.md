@@ -4,11 +4,8 @@ class: post-template
 cover: https://www.colinframe.com/images/posts/1765464746_IMG_0002.JPG
 layout: post
 current: post
-type: entry
 title: Max your days
-post-status: draft
 date: '2025-12-11T15:48:59.438Z'
-client_id: 'https://ia.net/writer'
 tags: [attention]
 ---
 

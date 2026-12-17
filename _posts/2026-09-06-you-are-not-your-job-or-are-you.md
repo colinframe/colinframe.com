@@ -4,11 +4,8 @@ class: post-template
 layout: post
 current: post
 cover: https://www.colinframe.com/images/posts/1788720265_IMG_0105.JPG
-type: entry
 title: 'You are not your job, or are you?'
-post-status: draft
 date: '2026-09-06T18:44:26.300Z'
-client_id: 'https://ia.net/writer'
 tags: [work, family]
 ---
 A frequent conversation topic between me and my friends is how we separate our home-selves from our work-selves. How we untangle our work identity and our non-work identity.
