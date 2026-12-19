@@ -18,8 +18,12 @@ author: Colin Frame
 description: Writing about attention, technology, and trying to be a bit more deliberate about both.
 cover: assets/images/blog-cover.jpg
 logo: assets/images/logo.png
+# The CF monogram, drawn from the C and F of the logo wordmark. favicon.ico
+# carries hand-weighted 16/32/48 frames; the PNGs are for the floating header
+# and the iOS home screen.
 logo_dark: assets/images/favicon.png
-favicon: assets/images/favicon.png
+favicon: favicon.ico
+touch_icon: assets/images/icon-180.png
 production_url: https://www.colinframe.com
 CNAME: www.colinframe.com
 
