@@ -2458,6 +2458,10 @@ Usage (In Ghost editor):
 /* The main wrapper for our pagination links */
 .pagination {
     position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
     width: 80%;
     max-width: 800px;
     margin: 4rem auto;
@@ -2472,10 +2476,13 @@ Usage (In Ghost editor):
     transition: all 0.2s ease;
 }
 
-/* Push the previous/next links out to the left/right */
+/* Previous/next links at the edges, page number centred between them.
+   Upstream absolutely positioned both links, which collided with the
+   counter below about 380px - by 39px at 320. A three-column grid puts
+   everything in the same place, keeps the counter centred whether one
+   link is present or two, and cannot overlap. */
 .older-posts,
 .newer-posts {
-    position: absolute;
     display: inline-block;
     padding: 0 15px;
     border: #bfc8cd 1px solid;
@@ -2484,18 +2491,40 @@ Usage (In Ghost editor):
     transition: border 0.3s ease;
 }
 
-.older-posts {
-    right: 0;
+.newer-posts {
+    grid-column: 1;
+    justify-self: start;
 }
 
 .page-number {
-    display: inline-block;
+    grid-column: 2;
     padding: 2px 0;
     min-width: 100px;
 }
 
-.newer-posts {
-    left: 0;
+.older-posts {
+    grid-column: 3;
+    justify-self: end;
+}
+
+/* Too narrow for three across: links on one row, counter beneath. */
+@media (max-width: 500px) {
+    .pagination {
+        width: 100%;
+        grid-template-columns: 1fr 1fr;
+    }
+    .newer-posts {
+        grid-column: 1;
+    }
+    .older-posts {
+        grid-column: 2;
+    }
+    .page-number {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        min-width: 0;
+        padding-top: 12px;
+    }
 }
 
 .older-posts:hover,
