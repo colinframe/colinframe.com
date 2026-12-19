@@ -6,6 +6,17 @@
 
 version: 2
 updates:
+  # The micropub worker, the only npm manifest left in the repo. Weekly and
+  # grouped: three dependencies do not warrant a pull request each, each day.
+  - package-ecosystem: "npm"
+    directory: "/_cloudflare_worker"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      worker:
+        patterns:
+          - "*"
   - package-ecosystem: "devcontainers"
     directory: "/"
     schedule:

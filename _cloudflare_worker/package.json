@@ -10,7 +10,7 @@
     "wrangler": "^4.175.0"
   },
   "dependencies": {
-    "@benjifs/micropub": "latest",
-    "@benjifs/github-store": "latest"
+    "@benjifs/micropub": "^2.0.1",
+    "@benjifs/github-store": "^0.2.0"
   }
 }
