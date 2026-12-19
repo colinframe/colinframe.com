@@ -16,14 +16,12 @@ served to the browser as written.
 
 ## Stylesheets
 
-Two files, linked in `_layouts/default.html`:
+One file, `assets/css/screen.css`, linked in `_layouts/default.html`.
+It carries Casper's variables, reset and theme as sections 1 to 12, and
+the local additions after that, all listed in the table of contents at
+the top.
 
-| File | What it holds |
-| --- | --- |
-| `assets/css/screen.css` | Casper's variables, reset and the whole theme |
-| `assets/css/screen.edited.css` | Local changes on top of it |
-
-These were built by PostCSS until December 2026. The chain inlined one
+It was built by PostCSS until December 2026. The chain inlined one
 `@import`, substituted custom properties, added vendor prefixes and
 minified — in exchange for five npm packages, seventy-odd in the tree,
 a CI step and a steady drip of dependency PRs. Measured, it was saving
