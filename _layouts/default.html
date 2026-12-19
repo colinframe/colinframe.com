@@ -28,7 +28,14 @@
     <!-- This tag outputs SEO meta+structured data and other important settings -->
     {% include head.html %}
 </head>
-<body class="{% if paginator.page > 1 %}paged archive-template{% elsif page.class %}{{ page.class }}{% else %}home-template{% endif %}">
+{%- comment -%}
+Paginated pages used to swap home-template for "paged archive-template".
+archive-template styles nothing at all, so that only threw away the
+home-template rules: the feed's -70px overlap onto the header, the lifted
+nav, the suppressed header rule and the every-sixth full-width card. Keep
+the page's own class and add paged alongside it.
+{%- endcomment -%}
+<body class="{% if page.class %}{{ page.class }}{% else %}home-template{% endif %}{% if paginator.page > 1 %} paged{% endif %}">
 
     <div class="site-wrapper">
         <!-- All the main content gets inserted here, index.hbs, post.hbs, etc -->
