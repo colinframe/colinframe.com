@@ -57,3 +57,11 @@ rails:
   name: rails
   description: Ruby on Rails, mostly testing.
   cover: False
+# Not a topic. The micropub worker stamps this on a post that arrived with no
+# tags, so the gap is a visible line in the draft rather than an absence. If
+# this tag ever appears on the live site, a draft was published without being
+# given a real primary tag.
+uncategorised:
+  name: uncategorised
+  description: Posts that arrived without a tag. If you can see this page, one slipped through.
+  cover: False
