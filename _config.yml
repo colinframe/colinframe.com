@@ -65,13 +65,9 @@ safe: False
 lsi: False
 
 exclude:
-  - assets/css
   - bin
   - Gemfile
   - Gemfile.lock
   - node_modules
-  - package.json
-  - package-lock.json
-  - postcss.config.js
   - vendor
   - .git*

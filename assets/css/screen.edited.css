@@ -1,8 +1,8 @@
 /* Table of Contents
 /* ------------------------------------------------------------
 
-This is a development CSS file which is built to a minified
-production stylesheet in assets/built/screen.css
+Served to the browser exactly as written: there is no build step.
+See the header of screen.css for how vendor prefixes are handled.
 
 12. Pagination
 
