@@ -160,14 +160,18 @@ into the {body} of the default.hbs template -->
                         </div>
                         <footer class="read-next-card-footer">
                             <a href="{{ site.baseurl }}tag/{{ primary | downcase | replace: ' ', '-' }}/">
-                                {% assign other_posts = related_posts | minus: 1 %}
-                                {% if other_posts > 1 %}
-                                    See all {{ other_posts }} posts  →
-                                {% elsif other_posts == 1 %}
-                                    {{ other_posts }} post  →
-                                {% else %}
-                                    No posts.
-                                {% endif %}
+                                {%- comment -%}
+                                related_posts counts every post carrying the
+                                primary tag, which is exactly what the tag page
+                                lists. The list above this footer drops the post
+                                being read, but this link goes to the tag
+                                archive, where that post is still present - so
+                                the count must not subtract it. The card itself
+                                only renders when related_posts > 1, so the
+                                plural always holds and the old singular and
+                                empty branches were unreachable.
+                                {%- endcomment -%}
+                                See all {{ related_posts }} posts  →
                             </a>
                         </footer>
                     </article>
