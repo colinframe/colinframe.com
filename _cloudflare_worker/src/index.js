@@ -19,6 +19,59 @@ function base64Encode(str) {
 	return btoa(String.fromCharCode(...bytes))
 }
 
+// Micropub's `category` property is already mapped to `tags:` by
+// @benjifs/micropub, whose translateProps option defaults to on, so a client
+// that sends categories needs nothing from us. iA Writer sends none.
+//
+// The theme leans on tags: the first one is the post's primary tag, which
+// labels its card, places it on /tag/<name>/ and makes it eligible to appear
+// in another post's Read Next footer. A post carrying none of that still
+// builds and still looks almost right, which is how one nearly went out
+// untagged. Mark those instead, so the gap is a visible line in the draft
+// rather than an absence nobody notices.
+const FALLBACK_TAG = 'uncategorised'
+
+const tagsFieldFor = frontMatter =>
+	/^tags:/m.test(frontMatter) ? '' : `tags: [${FALLBACK_TAG}]\n`
+
+// Rewrites the markdown the library generated, on its way to GitHub: injects
+// the theme's fixed front matter, lifts a leading image into `cover:`, drops a
+// duplicated H1, and guarantees a `tags:` line. Returns null when there is
+// nothing to do, so the caller leaves the request body untouched.
+export function transformPost(decoded) {
+	// Not ours to rewrite, or already rewritten.
+	if (!decoded.startsWith('---') || decoded.includes('navigation: true')) return null
+
+	const endOfFrontMatter = decoded.indexOf('\n---', 3)
+
+	if (endOfFrontMatter === -1) {
+		// No closing ---, so there is no body to separate out.
+		return decoded.replace(/^---\n/, `---\n${CUSTOM_FRONT_MATTER}${tagsFieldFor(decoded)}`)
+	}
+
+	const frontMatter = decoded.substring(0, endOfFrontMatter)
+	let postBody = decoded.substring(endOfFrontMatter + 4) // +4 to skip \n---
+
+	// Lift the first image into `cover:`, but only where it opens the post.
+	const imgMatch = postBody.match(/^\s*!\[[^\]]*\]\(([^)]+)\)/)
+	let coverField = ''
+	if (imgMatch) {
+		coverField = `cover: ${imgMatch[1]}\n`
+		postBody = postBody.replace(imgMatch[0], '')
+	}
+
+	// Drop a leading H1: the title is in the front matter already.
+	postBody = postBody.replace(/^\s*#\s+[^\n]+\n*/, '')
+
+	// Leave exactly one blank line between the front matter and the body.
+	postBody = postBody.replace(/^\s+/, '\n\n')
+
+	return frontMatter.replace(
+		/^---\n/,
+		`---\n${CUSTOM_FRONT_MATTER}${coverField}${tagsFieldFor(frontMatter)}`
+	) + '\n---\n' + postBody
+}
+
 // Initialize micropub instance with environment variables
 function getMicropub(env) {
 	const store = new GitHubStore({
@@ -41,55 +94,14 @@ function getMicropub(env) {
 				headers['User-Agent'] = 'Micropub-Cloudflare-Worker/1.0'
 			}
 			
-			// Intercept PUT/POST requests to inject custom front matter
+			// Rewrite the post on its way through
 			if ((options.method === 'PUT' || options.method === 'POST') && options.body) {
 				try {
 					const requestBody = JSON.parse(options.body)
 					if (requestBody.content) {
-						const decoded = base64Decode(requestBody.content)
-						
-						// Check if it has front matter and hasn't already been processed
-						if (decoded.startsWith('---') && !decoded.includes('navigation: true')) {
-							// Find the end of front matter
-							const endOfFrontMatter = decoded.indexOf('\n---', 3)
-							
-							let modifiedContent
-							if (endOfFrontMatter === -1) {
-								// No closing ---, just inject custom fields
-								modifiedContent = decoded.replace(
-									/^---\n/,
-									`---\n${CUSTOM_FRONT_MATTER}`
-								)
-							} else {
-								let frontMatter = decoded.substring(0, endOfFrontMatter)
-								let postBody = decoded.substring(endOfFrontMatter + 4) // +4 to skip \n---
-								
-								// Extract first image only if it's the first content after front matter
-								const imgRegex = /^\s*!\[[^\]]*\]\(([^)]+)\)/
-								const imgMatch = postBody.match(imgRegex)
-								
-								let coverField = ''
-								if (imgMatch) {
-									const imgUrl = imgMatch[1]
-									coverField = `cover: ${imgUrl}\n`
-									// Remove only the matched image
-									postBody = postBody.replace(imgMatch[0], '')
-								}
-								
-								// Remove first H1 heading (markdown, since title is in front matter)
-								postBody = postBody.replace(/^\s*#\s+[^\n]+\n*/, '')
-								
-								// Clean up excessive leading whitespace but ensure blank line after front matter
-								postBody = postBody.replace(/^\s+/, '\n\n')
-								
-								// Rebuild with custom front matter and cover
-								modifiedContent = frontMatter.replace(
-									/^---\n/,
-									`---\n${CUSTOM_FRONT_MATTER}${coverField}`
-								) + '\n---\n' + postBody
-							}
-							// Re-encode (UTF-8 safe) and update the request body
-							requestBody.content = base64Encode(modifiedContent)
+						const modified = transformPost(base64Decode(requestBody.content))
+						if (modified !== null) {
+							requestBody.content = base64Encode(modified)
 							options.body = JSON.stringify(requestBody)
 						}
 					}
@@ -109,7 +121,7 @@ function getMicropub(env) {
 		store,
 		me: env.ME,
 		tokenEndpoint: env.TOKEN_ENDPOINT,
-		contentDir: '_posts',
+		contentDir: '_drafts', // see README: the deployed worker has written here since 2025-12-11
 		mediaDir: 'images/posts',
 		config: {},
 		formatSlug: (type, filename) => {
