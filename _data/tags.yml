@@ -53,6 +53,10 @@ books:
   name: books
   description: What I read each year.
   cover: False
+film:
+  name: film
+  description: What I watch, and the early work that led there.
+  cover: False
 rails:
   name: rails
   description: Ruby on Rails, mostly testing.
