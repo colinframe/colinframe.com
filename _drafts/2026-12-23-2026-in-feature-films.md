@@ -4,11 +4,9 @@ class: post-template
 layout: post
 current: post
 cover: https://www.colinframe.com/images/posts/1798020187_IMG_0192.JPG
-type: entry
 title: 2026 in Feature Films
-post-status: draft
 date: '2026-12-23T10:03:08.995Z'
-client_id: 'https://ia.net/writer'
+tags: [film]
 ---
 I didn’t make it to the cinema much this year but was making time to try and watch a broader variety of films - including classics that had been on my watchlist for years!
 
