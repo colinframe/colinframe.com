@@ -3,7 +3,7 @@ navigation: true
 class: post-template
 layout: post
 current: post
-cover: https://www.colinframe.com/images/posts/1798020187_IMG_0192.JPG
+cover: https://www.colinframe.com/images/posts/1798020187_IMG_0192.WEBP
 title: 2026 in Feature Films
 date: '2026-12-23T10:03:08.995Z'
 tags: [film]
