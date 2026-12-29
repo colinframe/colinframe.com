@@ -119,9 +119,18 @@ fifth item overflows the nav's scroll track at a 320px viewport.
 
 ## 4. The cover
 
-Site convention is **2000px wide WEBP at roughly 150–200 KB** — the covers
-already published sit between 100 and 190 KB. Uploads arrive far above that;
-3.9 MB and 537 KB are both real examples.
+The convention that actually holds is **2000px wide**: 22 of the 25 published
+covers are, the exceptions being legacy ones from the old Ghost site. Weight
+is not a convention and should not be forced into one — it follows from the
+picture. Flat graphics land tiny on their own (the LoveFrom wordmark is 12 KB,
+the iA Writer screenshot 6 KB) while dense photographs run from 100 KB to
+over 500 KB.
+
+So treat `--target-kb` as a ceiling for a busy photograph rather than a number
+to hit. The default of 160 is calibrated against the two most recent covers;
+a graphic will come in well under it without being told to.
+
+Uploads arrive far above any of this — 3.9 MB and 537 KB are both real.
 
 Covers are `background-size: cover` divs, and the boxes run from about
 **1.03:1** (post hero on a 360px phone) to **2.28:1** (the featured card at
