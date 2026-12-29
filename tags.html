@@ -19,6 +19,12 @@ permalink: /tags/
 
 <main id="site-main" class="site-main outer" role="main">
     <div class="inner">
+        <p class="index-intro">
+            Each tag collects every post on that subject. Looking for a date
+            rather than a subject? Everything is also listed
+            <a href="{{ site.baseurl }}archive/">by year</a>.
+        </p>
+
         <ul class="tag-index">
             {% assign sorted_tags = site.tags | sort %}
             {% for tag in sorted_tags %}

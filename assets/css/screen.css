@@ -2632,6 +2632,77 @@ Usage (In Ghost editor):
     font-weight: 400;
 }
 
+/* 13b. Archive Index
+/* ----------------------------------------------------------
+   /archive/ lists every post grouped by year. Mirrors the .tag-index
+   pattern above: a flex row with the thing on the left and its number on
+   the right, so the two index pages read as a pair. */
+
+.index-intro {
+    max-width: 800px;
+    margin: 0 auto 2.4rem;
+    color: #738a94;
+    font-size: 1.6rem;
+    line-height: 1.5;
+}
+
+.archive-year {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.archive-year-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 3.2rem 0 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e3e9ed;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #15171a;
+}
+
+.archive-year-count {
+    color: #738a94;
+    font-size: 1.3rem;
+    font-weight: 400;
+}
+
+.archive-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.archive-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2.4rem;
+    padding: 12px 0;
+    border-bottom: 1px solid #e3e9ed;
+}
+
+.archive-list a {
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #15171a;
+}
+
+.archive-list a:hover {
+    color: #3eb0ef;
+}
+
+/* The date must not be squeezed or wrapped by a long title beside it. */
+.archive-date {
+    flex: 0 0 auto;
+    color: #738a94;
+    font-size: 1.3rem;
+    white-space: nowrap;
+}
+
 /* 14. Video Embeds
 /* ----------------------------------------------------------
    Responsive embeds. Replaces fitVids, which needed jQuery to wrap each iframe at
