@@ -4,7 +4,7 @@ current: post
 cover: images/posts/2024/11/rspec.png
 navigation: True
 title: When to use request or system specs when testing Rails applications
-date: 2023-11-03T11:50:58
+date: 2024-11-21T11:50:58
 tags: [work, rails]
 class: post-template
 subclass: 'post'
