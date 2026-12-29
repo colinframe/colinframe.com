@@ -3,12 +3,10 @@ navigation: true
 class: post-template
 layout: post
 current: post
-cover: https://www.colinframe.com/images/posts/1798575943_tim-mossholder-pFjMjuZpm24-unsplash.jpg
-type: entry
+cover: https://www.colinframe.com/images/posts/1798575943_tim-mossholder-pFjMjuZpm24-unsplash.webp
 title: Closing down Daily Intention
-post-status: draft
 date: '2026-12-29T20:25:46.537Z'
-client_id: 'https://ia.net/writer'
+tags: [work, attention]
 ---
 About a month ago I finally closed down [Daily Intention](https://www.dailyintention.co).
 
