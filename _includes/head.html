@@ -9,8 +9,21 @@ to the site's own.
 {%- endcomment -%}
 {%- if page.tag -%}{%- assign tag_info = site.data.tags[page.tag] -%}{%- endif -%}
 {%- assign cover_image = page.cover | default: tag_info.cover | default: site.cover -%}
-{%- if excerpt -%}{%- assign page_description = excerpt -%}
-{%- elsif page.description -%}{%- assign page_description = page.description -%}
+{%- comment -%}
+A page's own `description:` goes first. It used to sit behind `excerpt`,
+which is assigned from the body for every post that has one, so the branch
+could never be reached from a post - the one place it is most wanted. A
+list-shaped post like "2026 in Books" or "2026 in Short Films" describes
+itself to search engines and link previews as its opening line followed by
+the first few bullets, and had no way to say anything better.
+
+`excerpt` still decides post-ness further down (og:type, Article vs
+WebSite); only which description wins has changed. Nothing in the repo sets
+`description:` today, so this changes no existing output - it makes the
+field work for the next post that wants it.
+{%- endcomment -%}
+{%- if page.description -%}{%- assign page_description = page.description -%}
+{%- elsif excerpt -%}{%- assign page_description = excerpt -%}
 {%- elsif tag_info.description -%}{%- assign page_description = tag_info.description -%}
 {%- else -%}{%- assign page_description = site.description -%}{%- endif -%}
 {%- if page.tag -%}{%- capture page_heading -%}{% include tag-name.html tag=page.tag %}{%- endcapture -%}
