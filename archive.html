@@ -1,0 +1,50 @@
+---
+layout: default
+current: archive
+class: 'page-template'
+navigation: True
+title: Archive
+permalink: /archive/
+description: Every post on colinframe.com, grouped by year, newest first.
+---
+
+<header class="site-header outer {% if site.cover %}" style="background-image: url({{ site.cover | relative_url }}) {% else %}no-cover{% endif %}">
+    <div class="inner">
+        {% include site-nav.html %}
+        <div class="site-header-content">
+            <h1 class="site-title">Archive</h1>
+            <h2 class="site-description">Everything on the blog, by date.</h2>
+        </div>
+    </div>
+</header>
+
+<main id="site-main" class="site-main outer" role="main">
+    <div class="inner">
+        {% assign total = site.posts | size %}
+        <p class="index-intro">
+            {{ total }} post{% if total != 1 %}s{% endif %} since
+            {{ site.posts.last.date | date: '%B %Y' }}, newest first. Looking for a
+            subject rather than a date? Everything is also sorted
+            <a href="{{ site.baseurl }}tags/">by topic</a>.
+        </p>
+
+        {% assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+        {% for year in years %}
+            {% assign year_count = year.items | size %}
+            <section class="archive-year">
+                <h2 class="archive-year-title">
+                    {{ year.name }}
+                    <span class="archive-year-count">{{ year_count }} post{% if year_count != 1 %}s{% endif %}</span>
+                </h2>
+                <ul class="archive-list">
+                    {% for post in year.items %}
+                        <li>
+                            <a href="{{ site.baseurl }}{{ post.url | remove_first: '/' }}">{{ post.title }}</a>
+                            <time class="archive-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B' }}</time>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endfor %}
+    </div>
+</main>
