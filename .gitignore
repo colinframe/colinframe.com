@@ -30,5 +30,3 @@ vendor
 Gemfile.lock
 node_modules
 
-# Python bytecode from .claude/skills scripts
-__pycache__/

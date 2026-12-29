@@ -119,8 +119,9 @@ fifth item overflows the nav's scroll track at a 320px viewport.
 
 ## 4. The cover
 
-Site convention is **2000px wide, WEBP quality 84**, landing somewhere around
-100–200 KB. Uploads arrive far above that.
+Site convention is **2000px wide WEBP at roughly 150–200 KB** — the covers
+already published sit between 100 and 190 KB. Uploads arrive far above that;
+3.9 MB and 537 KB are both real examples.
 
 Covers are `background-size: cover` divs, and the boxes run from about
 **1.03:1** (post hero on a 360px phone) to **2.28:1** (the featured card at
@@ -132,15 +133,15 @@ Work it in this order:
 
 ```sh
 # 1. What is the subject, in source pixels?
-python3 .claude/skills/publish-draft/scripts/measure_subject.py \
+ruby .claude/skills/publish-draft/scripts/measure_subject.rb \
     images/posts/<upload> --mode warm      # light | dark | warm
 
 # 2. Diagnose first - does it survive the extreme crops?
-python3 .claude/skills/publish-draft/scripts/fit_cover.py \
+ruby .claude/skills/publish-draft/scripts/fit_cover.rb \
     images/posts/<upload> --subject <ink box> --frame <outline box> --dry-run
 
 # 3. Then act on what it said. Add --center only if it asked for it.
-python3 .claude/skills/publish-draft/scripts/fit_cover.py \
+ruby .claude/skills/publish-draft/scripts/fit_cover.rb \
     images/posts/<upload> images/posts/<stem>.webp \
     --subject <ink box> --frame <outline box>
 ```
@@ -177,6 +178,12 @@ the old file has to go:
 git rm images/posts/<old>.jpg
 git add images/posts/<stem>.webp
 ```
+
+One trap worth knowing before you reach for `convert` yourself: **ImageMagick
+6's `-quality` is a no-op for WEBP.** It fails silently, so a cover encoded
+"at quality 84" is really at libwebp's default. `fit_cover.rb` sets the weight
+with `webp:target-size` instead, which is a better fit anyway — the site
+convention is a file size, not a quality number. Don't change it back.
 
 ## 5. Move it, and mind the index
 
@@ -224,7 +231,7 @@ git worktree add -q --detach /tmp/.../before <sha-before-the-post>
 Then:
 
 ```sh
-python3 .claude/skills/publish-draft/scripts/verify_post.py \
+ruby .claude/skills/publish-draft/scripts/verify_post.rb \
     --site /tmp/.../after --slug <slug> --baseline /tmp/.../_before \
     --expect-tags work,attention --old-asset <replaced-upload>.jpg
 
@@ -235,7 +242,7 @@ node .claude/skills/publish-draft/scripts/check_crops.js \
 ```
 
 Both exit non-zero on a real failure, so they can gate a commit.
-`verify_post.py` covers counts, the meta block, `og:` and JSON-LD, the Read
+`verify_post.rb` covers counts, the meta block, `og:` and JSON-LD, the Read
 Next set and footer count, body structure, and stale references to a replaced
 image. `check_crops.js` measures the real boxes out of the DOM at eight
 viewports across three placements — 24 crops — rather than trusting the
@@ -246,7 +253,7 @@ read them; the scripts catch arithmetic, not whether a crop looks cramped.
 
 What you cannot check: **outbound links**. This environment cannot reach
 letterboxd.com, unsplash.com, boxd.it or the user's own domain.
-`verify_post.py` lists them so they can be eyeballed. Say plainly that they
+`verify_post.rb` lists them so they can be eyeballed. Say plainly that they
 were not verified rather than implying they were.
 
 ## 7. Commit, PR, and what to leave out
@@ -274,11 +281,27 @@ say it in one line and carry on.
 
 | script | does |
 |---|---|
-| `scripts/measure_subject.py` | finds the subject and ink boxes in an upload, with an ASCII sketch to check it by eye |
-| `scripts/fit_cover.py` | resizes and re-encodes to the site convention; with `--subject`/`--center`, diagnoses and fixes an off-centre crop |
+| `scripts/measure_subject.rb` | finds the subject and ink boxes in an upload, with an ASCII sketch to check it by eye |
+| `scripts/fit_cover.rb` | resizes and re-encodes to the site convention; with `--subject`/`--center`, diagnoses and fixes an off-centre crop |
 | `scripts/check_crops.js` | measures every crop the theme applies and reports which zones survive |
-| `scripts/verify_post.py` | compares two builds and checks the post's metadata, Read Next, body and stale asset references |
+| `scripts/verify_post.rb` | compares two builds and checks the post's metadata, Read Next, body and stale asset references |
 
 Run each with `--help` or read its header comment. They take arguments rather
 than hard-coding a post, so they are worth reaching for on any cover work, not
 only on a new draft.
+
+Three are Ruby, and deliberately so: Ruby is already a hard requirement here —
+you cannot build the site without it — whereas anything else would be a second
+runtime the repo needs but never declares. They use the standard library only
+and shell out to ImageMagick, so nothing enters the `Gemfile` and CI installs
+nothing extra on deploy.
+
+`check_crops.js` stays JavaScript because it drives Playwright, which is the
+whole point of it: the crop ratios quoted above are measured out of a real
+browser's DOM rather than assumed. That is worth more than having one language.
+
+The pixel analysis in `measure_subject.rb` runs on a 600px copy, which is why
+it needs no numeric library. That is not a corner cut: measured on both covers
+in `images/posts`, going from full resolution down to 600px moves the detected
+box by about ten source pixels, and the question it answers is only ever
+whether a crop clears the subject by tens of pixels.
