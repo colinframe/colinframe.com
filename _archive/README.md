@@ -1,26 +1,13 @@
 # Archive
 
-Pages kept for reference but no longer published.
+Somewhere to park a page that should stop being published without being
+deleted.
 
 Jekyll ignores any top-level directory beginning with `_` (other than its own
 `_posts`, `_drafts`, `_layouts`, `_includes`, `_data`, `_plugins`), so nothing
-in here is built or deployed.
+in here is built or deployed. A file dropped in keeps its history and stays
+readable from disk; moving it back out is all it takes to publish it again.
 
-## `about.html`
-
-The old hand-written About page, with the `stylesheets/` it depends on. Long out
-of date, but kept for the design. Open `about.html` directly in a browser to
-view it — the stylesheet paths are relative, so it renders from disk.
-
-It was previously served at `/about/`. To restore it, move the file and
-`stylesheets/` back to the repo root, re-add the front matter:
-
-```
----
-title: About
-permalink: /about/
----
-```
-
-change the five stylesheet `href`s back to `/stylesheets/...`, and put the nav
-link back in `_includes/navigation.html`.
+Empty at the moment. The old hand-written About page lived here for a while
+and has since been restored, byte for byte, at `about/old/` — served at
+`/about/old/` and linked from the current `/about/` page.
