@@ -5,9 +5,14 @@ class: page-template
 disqus: false
 ---
 
-<!-- < default -->
-<!-- The tag above means: insert everything in this file
-into the {body} of the default.hbs template -->
+{%- comment -%}
+A page using this layout must set `class: 'page-template'` in its OWN front
+matter. The `class` above is the layout's front matter, which Liquid exposes as
+`layout.class`, not `page.class` - and default.html reads `page.class`, falling
+back to `home-template` when it is missing. That fallback lifts the nav out of
+the header and clips it, which looks like an empty black bar. tags.html and
+archive.html both set it; follow them.
+{%- endcomment -%}
 
 <!-- The big featured header, it uses blog cover image as a BG if available -->
 <header class="site-header outer">
@@ -43,6 +48,3 @@ into the {body} of the default.hbs template -->
 </main>
 
 <!-- /post -->
-
-<!-- The #contentFor helper here will send everything inside it up to the matching #block helper found in default.hbs -->
-{% include page-scripts.html %}
