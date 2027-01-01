@@ -51,6 +51,7 @@ every new post it:
 - lifts the first image into a `cover:` field, if that image is the first thing in the
   body, and removes it from the body so it is not rendered twice
 - strips a leading `# Heading`, since the title is already in the front matter
+- lifts a line of hashtags into `tags:` — see below
 - adds `tags: [uncategorised]` when the post has no tags at all — see below
 - prefixes the filename with `YYYY-MM-DD-` if the client did not, which Jekyll requires
 
@@ -65,10 +66,41 @@ labels the post's card, places the post on `/tag/<name>/`, and makes it eligible
 up in another post's Read Next footer. A post with no tags still builds and still looks
 almost right, so the gap is easy to miss — one very nearly went out untagged.
 
-So the worker falls back to a sentinel. `tags: [uncategorised]` is a visible line in the
-draft asking to be replaced, and if one ever does slip through, the card reads
-UNCATEGORISED rather than showing nothing. `_data/tags.yml` carries a matching entry so
-that page is not bare. A post that arrives *with* categories is left alone.
+So there are two ways a post gets tagged, and a net underneath.
+
+**Type them at the top of the draft.** A line of hashtags at the start of the body
+becomes the `tags:` list, in the order written:
+
+```
+#work #attention
+
+![](https://www.colinframe.com/images/posts/a-cover.jpg)
+
+About a month ago I finally closed down Daily Intention.
+```
+
+becomes `tags: [work, attention]`, with `work` as the primary tag, and the line is
+removed from the body. Commas between them are fine. They are lower-cased and
+de-duplicated. The tag line, the cover image and a leading `# Heading` can appear in any
+order at the top of the draft — the worker takes whichever it finds before deciding where
+the post actually begins.
+
+A hashtag only counts when the run of them is the whole line, so a sentence that happens
+to open with one is left alone. Note the distinction from a heading: `# Heading` needs the
+space after the `#`, a `#hashtag` needs a word character, and no line can be read as both.
+
+**Or send Micropub categories,** if the client supports them. Those win over a hashtag
+line, which is still removed from the body either way — it was typed as metadata, not
+prose.
+
+**Failing both,** the worker falls back to a sentinel. `tags: [uncategorised]` is a
+visible line in the draft asking to be replaced, and if one ever does slip through, the
+card reads UNCATEGORISED rather than showing nothing. `_data/tags.yml` carries a matching
+entry so that page is not bare.
+
+Nothing validates the tags against `_data/tags.yml`. A typo makes a new tag page holding
+one post, which is visible and cheap to fix; checking would mean another GitHub read on
+every publish.
 
 ## How that rewriting is implemented
 

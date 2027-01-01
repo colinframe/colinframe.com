@@ -31,8 +31,26 @@ function base64Encode(str) {
 // rather than an absence nobody notices.
 const FALLBACK_TAG = 'uncategorised'
 
-const tagsFieldFor = frontMatter =>
-	/^tags:/m.test(frontMatter) ? '' : `tags: [${FALLBACK_TAG}]\n`
+// A tag line is a run of hashtags alone on a line, e.g. `#work #attention`,
+// typed at the top of the draft. The lookahead is what keeps it from eating a
+// sentence that merely opens with a hashtag: the run has to be the whole line.
+//
+// This cannot be confused with the H1 below, which needs whitespace after its
+// `#`, where a hashtag needs a word character. `# Heading` is a heading and
+// `#heading` is a tag, and no draft can be read as both.
+const TAG_LINE = /^\s*((?:#[A-Za-z0-9][\w-]*[ \t,]*)+)(?=\n|$)/
+
+const readTags = run => [
+	...new Set([ ...run.matchAll(/#([\w-]+)/g) ].map(m => m[1].toLowerCase()))
+]
+
+// Precedence: a `tags:` the library already wrote from micropub `category`
+// wins, then hashtags typed in the draft, then the fallback. Order is kept as
+// typed, because the first tag is the primary one.
+const tagsFieldFor = (frontMatter, tags = []) => {
+	if (/^tags:/m.test(frontMatter)) return ''
+	return `tags: [${tags.length ? tags.join(', ') : FALLBACK_TAG}]\n`
+}
 
 // Rewrites the markdown the library generated, on its way to GitHub: injects
 // the theme's fixed front matter, lifts a leading image into `cover:`, drops a
@@ -52,23 +70,53 @@ export function transformPost(decoded) {
 	const frontMatter = decoded.substring(0, endOfFrontMatter)
 	let postBody = decoded.substring(endOfFrontMatter + 4) // +4 to skip \n---
 
-	// Lift the first image into `cover:`, but only where it opens the post.
-	const imgMatch = postBody.match(/^\s*!\[[^\]]*\]\(([^)]+)\)/)
+	// The top of the body can carry three things the front matter wants
+	// instead: a cover image, a tag line, and an H1 repeating the title. Loop
+	// over them rather than matching in sequence, because each pattern only
+	// fires at the very start of the body - matched in a fixed order, a draft
+	// that puts its tags under the heading would keep neither.
 	let coverField = ''
-	if (imgMatch) {
-		coverField = `cover: ${imgMatch[1]}\n`
-		postBody = postBody.replace(imgMatch[0], '')
-	}
+	let tags = []
+	let h1Seen = false
 
-	// Drop a leading H1: the title is in the front matter already.
-	postBody = postBody.replace(/^\s*#\s+[^\n]+\n*/, '')
+	for (let consumed = true; consumed; ) {
+		consumed = false
+
+		if (!coverField) {
+			const img = postBody.match(/^\s*!\[[^\]]*\]\(([^)]+)\)/)
+			if (img) {
+				coverField = `cover: ${img[1]}\n`
+				postBody = postBody.replace(img[0], '')
+				consumed = true
+			}
+		}
+
+		if (!tags.length) {
+			const tagLine = postBody.match(TAG_LINE)
+			if (tagLine) {
+				tags = readTags(tagLine[1])
+				postBody = postBody.replace(tagLine[0], '')
+				consumed = true
+			}
+		}
+
+		if (!h1Seen) {
+			// The title is in the front matter already.
+			const h1 = postBody.match(/^\s*#\s+[^\n]+\n*/)
+			if (h1) {
+				h1Seen = true
+				postBody = postBody.replace(h1[0], '')
+				consumed = true
+			}
+		}
+	}
 
 	// Leave exactly one blank line between the front matter and the body.
 	postBody = postBody.replace(/^\s+/, '\n\n')
 
 	return frontMatter.replace(
 		/^---\n/,
-		`---\n${CUSTOM_FRONT_MATTER}${coverField}${tagsFieldFor(frontMatter)}`
+		`---\n${CUSTOM_FRONT_MATTER}${coverField}${tagsFieldFor(frontMatter, tags)}`
 	) + '\n---\n' + postBody
 }
 
